@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Article Guesser</title>
+</head>
+<body>
+
+{% extends 'layout.html' %}
+{% block content %}
+
+<h1 class="title has-text-centered">Onion or No Onion</h1>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<ul class="flashes">
+    {% for message in messages %}
+    {{ message }}
+    {% endfor %}
+</ul>
+{% endif %}
+{% endwith %}
+
+<div class="column is-three-fifths is-offset-one-fifth">
+<div class="box has-text-centered">
+<p class="subtitle"><strong>{{article}}</strong></p>
+
+<form action="/game" method="POST">
+    <p class="subtitle is-4 is-pulled-left">True or Fake?</p>
+    <input class="input is-fullwidth" type="text" placeholder="Guess" name="guess">
+</form>
+
+<p>Score: {{score}}</p>
+</div>
+    </div>
+{% endblock %}
+
+</body>
+</html>

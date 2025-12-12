@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+</head>
+<body>
+
+{% extends 'layout.html' %}
+{% block content %}
+<br>
+<div class="container">
+<div class="hero is-primary">
+
+<h1 class="title has-text-centered">Onion or No Onion.</h1>
+<p class="has-text-centered">Hello {{ current_user.email }}. Welcome to Onion or No Onion!</p>
+    <p class="has-text-centered">Onion or No Onion is a guessing game that involves guessing whether a randomly produced article is real or fake. You must be logged in
+    to access the game.</p>
+
+</div>
+    </div>
+{% endblock %}
+
+</body>
+</html>
